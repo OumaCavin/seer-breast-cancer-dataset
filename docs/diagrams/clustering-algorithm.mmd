@@ -1,0 +1,20 @@
+flowchart TD
+    START["Load SEER cohort"] --> ENC["Encode staging, binary and nominal variables"]
+    ENC --> SEL["Select numeric columns as the feature space"]
+    SEL --> SCALE["MinMaxScaler to the unit interval"]
+    SCALE --> GRID["Grid search over eps and min_samples"]
+
+    GRID --> EVAL["Score each configuration<br/>silhouette, Davies-Bouldin, Calinski-Harabasz"]
+    EVAL --> PICK["Select eps 0.1, min_samples 6"]
+    PICK --> FIT["Fit DBSCAN on the scaled matrix"]
+    FIT --> ASSIGN["Assign every patient to a phenotype or to noise"]
+
+    ASSIGN --> PROFILE["Summarise each phenotype"]
+    PROFILE --> KM["Kaplan-Meier survival per phenotype"]
+    KM --> TEST["Kruskal-Wallis survival separation"]
+    TEST --> BENCH["Benchmark against K-Means, GMM and Agglomerative"]
+    BENCH --> VALID["Eighteen internal, external and clinical metrics"]
+    VALID --> EXPORT["Export cohort labels, metrics and figures"]
+    EXPORT --> END["Committed artefacts feed the deployed application"]
+
+    NOTE["The feature space contains vital status and follow-up time,<br/>so phenotypes are outcome-defined. Excluding both would test<br/>whether the same groups emerge from tumour characteristics alone."] -.-> ENC

@@ -1,0 +1,12 @@
+flowchart LR
+    DEV["Developer push to main"] --> CONV["Conventions job<br/>authoring and branding scan"]
+    CONV --> LINT["Lint job<br/>ruff"]
+    LINT --> TEST["Test job<br/>pytest and AppTest"]
+    TEST --> E2E["End-to-end job<br/>Playwright screenshots"]
+    E2E --> BUILD["Community Cloud rebuild<br/>from the pushed commit"]
+    BUILD --> HEALTH["Live health check<br/>HTTP 200 on the app URL"]
+    HEALTH --> PUBLISH["Screenshot publish job<br/>commit refreshed captures"]
+    PUBLISH --> DEV
+
+    E2E -.->|artefact upload| ART["GitHub Actions artefact"]
+    BUILD -.->|serves| USERS["Reviewers and reviewers' links"]

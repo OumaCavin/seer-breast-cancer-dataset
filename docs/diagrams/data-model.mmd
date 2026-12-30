@@ -1,0 +1,66 @@
+erDiagram
+    PATIENT {
+        int Age
+        string Race
+        string MaritalStatus
+        string TStage
+        string NStage
+        string AJCCStage
+        string Grade
+        string AStage
+        int TumorSizeMM
+        string EstrogenStatus
+        string ProgesteroneStatus
+        int NodesExamined
+        int NodesPositive
+        int SurvivalMonths
+        string VitalStatus
+        int Cluster
+    }
+
+    CLUSTER_PROFILE {
+        int Cluster
+        int Size
+        float Percentage
+        float MeanAge
+        float MeanTumorSize
+        float MeanNodesPositive
+        float MeanSurvivalMonths
+        string RiskTier
+    }
+
+    ALGORITHM_CONFIG {
+        string Algorithm
+        int NClusters
+        float NoiseRatio
+        float Silhouette
+        float DaviesBouldin
+        float CalinskiHarabasz
+        float DunnIndex
+        float SurvivalHStatistic
+        string SurvivalSeparation
+    }
+
+    METRIC_RANKING {
+        string Algorithm
+        float SilhouetteRank
+        float CalinskiHarabaszRank
+        float DunnIndexRank
+        float PurityRank
+        float NMIRank
+        float VMeasureRank
+        float AverageRank
+    }
+
+    VARIABLE_DEFINITION {
+        string Variable
+        string Description
+        string DataType
+        string ClinicalRelevance
+        string ReferenceRange
+        string PrognosticImpact
+    }
+
+    PATIENT }o--|| CLUSTER_PROFILE : "assigned to"
+    ALGORITHM_CONFIG }o--|| METRIC_RANKING : "ranked in"
+    VARIABLE_DEFINITION }o--o{ PATIENT : "describes"

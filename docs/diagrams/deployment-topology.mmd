@@ -1,0 +1,24 @@
+flowchart TB
+    GITHUB["GitHub repository<br/>OumaCavin/seer-breast-cancer-dataset<br/>branch main"]
+
+    subgraph CI["GitHub Actions"]
+        GATE["Quality gate<br/>conventions, lint, tests, end-to-end"]
+        DEPLOY["Deploy workflow<br/>health check and screenshot publish"]
+    end
+
+    subgraph Targets["Deployment targets"]
+        SCC["Streamlit Community Cloud<br/>free, sleeps after 12 hours<br/>690 MB to 2.7 GB memory"]
+        REN["Render container<br/>free tier, 750 hours per month<br/>spins down after 15 minutes"]
+    end
+
+    subgraph Delivery["Delivery"]
+        WEB["Browser client<br/>HTTPS and WebSocket"]
+    end
+
+    GITHUB --> CI
+    CI --> SCC
+    CI --> REN
+    SCC --> WEB
+    REN --> WEB
+    GITHUB -->|"container build"| REG["Container registry<br/>optional image push"]
+    REG --> REN

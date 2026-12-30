@@ -1,0 +1,54 @@
+flowchart LR
+    subgraph Internal["Internal validity"]
+        SIL["Silhouette"]
+        DB["Davies-Bouldin"]
+        CH["Calinski-Harabasz"]
+        DUNN["Dunn Index"]
+        CONN["Connectivity"]
+        SEP["Separation"]
+        COMP["Compactness"]
+    end
+
+    subgraph External["External validity"]
+        PUR["Purity"]
+        ENT["Entropy"]
+        AR["Adjusted Rand"]
+        NMI["NMI"]
+        HOM["Homogeneity"]
+        COM["Completeness"]
+        VM["V-Measure"]
+        FM["Fowlkes-Mallows"]
+    end
+
+    subgraph Clinical["Clinical validation"]
+        KW["Kruskal-Wallis H statistic"]
+        SURV["Survival separation grade"]
+        KM["Kaplan-Meier curves"]
+    end
+
+    subgraph Outcome["Benchmark outcome"]
+        RANK["Average rank across metrics"]
+        CHART["Radar, bar and heatmap views"]
+        DECIDE["Select the final clustering configuration"]
+    end
+
+    SIL --> RANK
+    DB --> RANK
+    CH --> RANK
+    DUNN --> RANK
+    CONN --> RANK
+    SEP --> RANK
+    COMP --> RANK
+    PUR --> RANK
+    ENT --> RANK
+    AR --> RANK
+    NMI --> RANK
+    HOM --> RANK
+    COM --> RANK
+    VM --> RANK
+    FM --> RANK
+    KW --> SURV
+    KM --> SURV
+    SURV --> CHART
+    RANK --> CHART
+    CHART --> DECIDE

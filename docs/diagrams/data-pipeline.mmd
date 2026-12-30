@@ -1,0 +1,46 @@
+flowchart LR
+    RAW["SEER_Breast_Cancer_Dataset.csv<br/>202,204 records"]
+
+    subgraph Prep["Preprocessing"]
+        SLICE["Slice to female breast cancer<br/>with complete staging"]
+        IMPUTE["Impute missing clinical fields"]
+        DEDUP["De-duplicate patient records"]
+    end
+
+    subgraph Encode["Feature encoding"]
+        ORD["Ordinal encode grade, T, N, A stage"]
+        BIN["Binary encode vital status<br/>and receptor status"]
+        LBL["Label encode race and marital status"]
+        NUM["Select all numeric columns<br/>15 features"]
+    end
+
+    subgraph Scale["Scaling and projection"]
+        MINMAX["MinMaxScaler to unit interval"]
+        PCA["PCA projection for visualisation"]
+    end
+
+    subgraph Cluster["Clustering"]
+        DBSCAN["DBSCAN<br/>eps 0.1, min_samples 6"]
+        PEERS["K-Means, GMM, Agglomerative"]
+    end
+
+    subgraph Validate["Validation"]
+        INT["Internal validity metrics"]
+        EXT["External validity metrics"]
+        CLIN["Clinical separation"]
+        GRID["Hyperparameter grid search"]
+    end
+
+    OUT["data_with_clusters.csv<br/>4,024 patients, 23 phenotypes"]
+
+    RAW --> SLICE --> IMPUTE --> DEDUP --> ORD --> BIN --> LBL --> NUM --> MINMAX
+    MINMAX --> PCA
+    MINMAX --> DBSCAN
+    MINMAX --> PEERS
+    DBSCAN --> INT
+    DBSCAN --> EXT
+    DBSCAN --> CLIN
+    GRID --> DBSCAN
+    INT --> OUT
+    EXT --> OUT
+    CLIN --> OUT

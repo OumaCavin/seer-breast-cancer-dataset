@@ -1,0 +1,39 @@
+flowchart TB
+    ENTRY["streamlit_app.py<br/>set_page_config, theme, navigation"]
+
+    subgraph Navigation["Navigation registry"]
+        P1["Overview"]
+        P2["Data Explorer"]
+        P3["Cluster Explorer"]
+        P4["Algorithm Comparison"]
+        P5["Clinical Insights"]
+        P6["Methodology"]
+    end
+
+    subgraph Core["Core modules"]
+        CONFIG["app/config.py<br/>paths, palette, constants"]
+        DATA["app/data.py<br/>cached loaders"]
+        COMP["app/components.py<br/>cards, callouts, metric rows"]
+        THEME["app/theme.py<br/>stylesheet and chrome"]
+        SURV["app/survival.py<br/>Kaplan-Meier estimator"]
+    end
+
+    subgraph Sources["Data sources"]
+        COH["data_with_clusters.csv"]
+        MET["comprehensive_metrics_comparison.csv"]
+        OPT["optimization_results.csv"]
+        VAR["variable_definitions.csv"]
+    end
+
+    ENTRY --> Navigation
+    ENTRY --> THEME
+    Navigation --> COMP
+    Navigation --> DATA
+    Navigation --> SURV
+    DATA --> CONFIG
+    DATA --> COH
+    DATA --> MET
+    DATA --> OPT
+    DATA --> VAR
+    P5 --> SURV
+    P6 --> VAR

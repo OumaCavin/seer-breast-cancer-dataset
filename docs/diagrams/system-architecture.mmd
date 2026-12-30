@@ -1,0 +1,67 @@
+flowchart TB
+    subgraph Registry["Source registry"]
+        SEER["SEER Program release<br/>November 2017"]
+    end
+
+    subgraph Analysis["Analysis layer"]
+        NB["SEER_DBSCAN_Clustering_Analysis.ipynb"]
+        PIPE["dbscan_clustering_pipeline.py"]
+        OPT["dbscan_optimized.py"]
+        CMP["clustering_metrics_comparison.py"]
+        VAR["variable_definitions.py"]
+    end
+
+    subgraph Artefacts["Committed artefacts"]
+        COHORT["predictions/data_with_clusters.csv"]
+        METRICS["metrics/comprehensive_metrics_comparison.csv"]
+        RANKS["metrics/algorithm_rankings.csv"]
+        GRID["metrics/optimization_results.csv"]
+        PROFILES["cluster_profiles/cluster_profiles.csv"]
+        FIGS["figures and plots"]
+    end
+
+    subgraph Application["Streamlit application"]
+        ENTRY["streamlit_app.py"]
+        DATA["app/data.py cached loaders"]
+        SURV["app/survival.py Kaplan-Meier"]
+        PAGES["app/pages six modules"]
+        THEME["app/theme.py design system"]
+    end
+
+    subgraph Delivery["Delivery layer"]
+        CI["GitHub Actions CI"]
+        E2E["Playwright end-to-end run"]
+        SHOTS["docs/screenshots"]
+        CLOUD["Streamlit Community Cloud"]
+        RENDER["Render container"]
+    end
+
+    SEER --> NB
+    NB --> PIPE
+    NB --> OPT
+    NB --> CMP
+    VAR --> NB
+    PIPE --> COHORT
+    PIPE --> METRICS
+    CMP --> RANKS
+    OPT --> GRID
+    PIPE --> PROFILES
+    PIPE --> FIGS
+
+    COHORT --> DATA
+    METRICS --> DATA
+    RANKS --> DATA
+    GRID --> DATA
+    PROFILES --> DATA
+    DATA --> PAGES
+    SURV --> PAGES
+    THEME --> PAGES
+    ENTRY --> PAGES
+
+    ENTRY --> CI
+    CI --> E2E
+    E2E --> SHOTS
+    CI --> CLOUD
+    CI --> RENDER
+    CLOUD --> ENTRY
+    RENDER --> ENTRY
