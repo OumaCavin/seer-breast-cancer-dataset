@@ -7,6 +7,8 @@ name: Deploy
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - "docs/screenshots/**"
   workflow_dispatch:
   schedule:
     - cron: "17 6 * * 1"
