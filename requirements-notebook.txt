@@ -1,0 +1,53 @@
+# Full analysis stack for the notebook and clustering pipelines.
+#
+# Install with:  pip install -r requirements-notebook.txt
+#
+# The deployed Streamlit app uses requirements.txt instead, because
+# Streamlit Community Cloud installs a single dependency file per app.
+
+# Core Data Science Libraries
+numpy>=1.26.0
+pandas>=2.2.0
+scipy>=1.12.0
+
+# Machine Learning
+scikit-learn>=1.4.0
+
+# Visualization
+matplotlib>=3.8.0
+seaborn>=0.13.0
+plotly>=5.19.0
+
+# Jupyter Environment
+jupyter>=1.0.0
+notebook>=7.0.0
+ipykernel>=6.29.0
+ipywidgets>=8.1.0
+
+# Statistical Analysis
+statsmodels>=0.14.0
+lifelines>=0.28.0
+
+# Data Validation and Quality
+openpyxl>=3.1.0
+
+# Performance and Optimization
+joblib>=1.3.0
+tqdm>=4.66.0
+
+# Utilities
+python-dateutil>=2.9.0
+pytz>=2024.1
+
+# ============================================================
+# OPTIONAL: Enhanced Clustering (requires C compiler)
+# ============================================================
+# hdbscan requires Python development headers and C compiler.
+# If installation fails, this package is NOT required for the main analysis.
+#
+# To install on Ubuntu/Debian:
+#   sudo apt install python3.12-dev build-essential
+#   pip install hdbscan
+#
+# The main notebook uses scikit-learn's DBSCAN which is already included above.
+# ============================================================
