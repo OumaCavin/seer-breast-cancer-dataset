@@ -17,6 +17,7 @@
 [![pytest](https://img.shields.io/badge/pytest-0A9EDC?logo=pytest&logoColor=white)](https://pytest.org)
 [![ruff](https://img.shields.io/badge/ruff-lint-D7FF64?logo=ruff&logoColor=white)](https://github.com/astral-sh/ruff)
 
+[![Showcase site](https://img.shields.io/badge/Showcase-live-0E7490?style=flat-square)](https://nkel5rmn5wh3z.space.mcode.io)
 [![Live application](https://img.shields.io/badge/Live%20application-Streamlit%20Cloud-FF4B4B?logo=streamlit&logoColor=white)](https://share.streamlit.io)
 [![Source repository](https://img.shields.io/badge/Source-repository-OumaCavin%2Fseer--breast--cancer--dataset-181717?logo=github&logoColor=white)](https://github.com/OumaCavin/seer-breast-cancer-dataset)
 [![Last commit](https://img.shields.io/github/last-commit/OumaCavin/seer-breast-cancer-dataset?style=flat-square)](https://github.com/OumaCavin/seer-breast-cancer-dataset/commits/main)
@@ -47,11 +48,16 @@ Two deployment targets are supported and both follow the same `main` branch.
 
 | # | Deployment | Target | Cost | Sleep behaviour | Link |
 |---|---|---|---|---|---|
-| 1 | **Live application** | Streamlit Community Cloud | Free | Sleeps after 12 hours without traffic | [share.streamlit.io](https://share.streamlit.io) &middot; see [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) |
-| 2 | **Source repository** | GitHub | Free | Always available | [OumaCavin/seer-breast-cancer-dataset](https://github.com/OumaCavin/seer-breast-cancer-dataset) |
+| 1 | **Showcase site** | Static hosting | Free | Always available | [nkel5rmn5wh3z.space.mcode.io](https://nkel5rmn5wh3z.space.mcode.io) |
+| 2 | **Interactive application** | Streamlit Community Cloud | Free | Sleeps after 12 hours without traffic | [share.streamlit.io](https://share.streamlit.io) &middot; see [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) |
+| 3 | **Source repository** | GitHub | Free | Always available | [OumaCavin/seer-breast-cancer-dataset](https://github.com/OumaCavin/seer-breast-cancer-dataset) |
 
 The container deployment for Render is declared in `render.yaml` and built from
 `Dockerfile`, and is documented in [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
+
+The showcase site is a static companion that publishes the captured screens, the
+rendered Mermaid diagrams and the cohort headline numbers, so the work can be
+reviewed without starting the application.
 
 ---
 

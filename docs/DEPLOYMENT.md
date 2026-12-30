@@ -14,6 +14,24 @@ is the fallback for anyone who needs the application to stay warm.
 
 ---
 
+## Target 0: Showcase site
+
+A static companion site publishes the captured application screens, the rendered
+Mermaid diagrams and the cohort headline numbers. It is built from the
+artefacts already committed in this repository, so it never drifts from the
+code.
+
+**Live URL:** https://nkel5rmn5wh3z.space.mcode.io
+
+To rebuild it after a change, regenerate the screenshots, assemble the page and
+re-publish:
+
+```bash
+python scripts/capture_screenshots.py --start-server
+```
+
+---
+
 ## Target 1: Streamlit Community Cloud
 
 ### One-time setup
