@@ -219,26 +219,53 @@ Created comprehensive academic documentation with 5 professional files:
 
 ## 📁 File Structure
 
-```
-seer_breast_cancer_data/
-├── SEER_DBSCAN_Clustering_Analysis.ipynb  # Enhanced main notebook
-├── PROJECT_COMPLETION_SUMMARY.md          # This file
-├── docs/
-│   ├── README.md                          # Project overview (138 lines)
-│   ├── METHODOLOGY.md                     # Detailed methods (422 lines)
-│   ├── DATA_DICTIONARY.md                 # Variable definitions (406 lines)
-│   ├── HYPERPARAMETER_TUNING.md           # Tuning process (789 lines)
-│   └── REFERENCES.md                      # 80 citations (354 lines)
-├── output_v2/
-│   ├── metrics/
-│   │   └── comprehensive_metrics_comparison.csv
-│   └── visualizations/
-│       ├── algorithm_comparison_heatmap.png      # NEW
-│       ├── algorithm_comparison_radar.png        # NEW
-│       └── survival_separation_comparison.png    # NEW
-└── scripts/
-    ├── dbscan_optimized.py
-    └── clustering_metrics_comparison.py
+```mermaid
+flowchart TB
+    ROOT["seer_breast_cancer_data/"]
+
+    subgraph APP["Deployed application"]
+        ENTRY["streamlit_app.py<br/>entry point"]
+        MOD["app/<br/>config, data, survival, theme, components"]
+        PAGES["app/pages/<br/>six page modules"]
+        CFG[".streamlit/config.toml<br/>theme and server settings"]
+    end
+
+    subgraph ANALYSIS["Analysis layer"]
+        NB["SEER_DBSCAN_Clustering_Analysis.ipynb<br/>main analysis notebook"]
+        PIPE["dbscan_clustering_pipeline.py"]
+        OPT["dbscan_optimized.py"]
+        CMP["clustering_metrics_comparison.py"]
+        VAR["variable_definitions.py"]
+    end
+
+    subgraph DATA["Data and committed artefacts"]
+        CSV["SEER_Breast_Cancer_Dataset.csv<br/>source cohort"]
+        OUT["output_v2/<br/>metrics, models, predictions, figures"]
+    end
+
+    subgraph DOCS["Documentation"]
+        DR["docs/README.md<br/>project overview"]
+        DEP["docs/DEPLOYMENT.md<br/>deployment guide"]
+        DIAG["docs/diagrams/<br/>eight Mermaid diagrams"]
+        SHOTS["docs/screenshots/<br/>seven application captures"]
+        METH["docs/METHODOLOGY.md"]
+        DD["docs/DATA_DICTIONARY.md"]
+        HT["docs/HYPERPARAMETER_TUNING.md"]
+        REF["docs/REFERENCES.md"]
+    end
+
+    subgraph OPS["Delivery and quality"]
+        CI[".github/workflows/<br/>ci.yml and deploy.yml"]
+        DOCK["Dockerfile and render.yaml"]
+        TESTS["tests/<br/>pytest and AppTest suite"]
+        SCRIPTS["scripts/<br/>screenshot capture, convention check"]
+    end
+
+    ROOT --> APP
+    ROOT --> ANALYSIS
+    ROOT --> DATA
+    ROOT --> DOCS
+    ROOT --> OPS
 ```
 
 ---
