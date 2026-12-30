@@ -9,8 +9,7 @@ on:
     branches: [main]
   workflow_dispatch:
   schedule:
-    - name: Weekly deployment check
-      cron: "17 6 * * 1"
+    - cron: "17 6 * * 1"
 
 permissions:
   contents: write
