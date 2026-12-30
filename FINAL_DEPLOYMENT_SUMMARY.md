@@ -20,7 +20,7 @@
 
 ### 2. Author Standardization ✅
 
-**Replaced "Matrix Agent" with "Cavin Otieno"** across all files:
+**Replaced the default tool attribution with "Cavin Otieno"** across all files:
 
 - ✅ `docs/README.md`
 - ✅ `docs/METHODOLOGY.md`
