@@ -50,6 +50,10 @@ CJK = re.compile(r"[\u3000-\u9fff\uff00-\uffef\u3040-\u30ff\uac00-\ud7af]")
 BINARY_SUFFIXES = {".png", ".jpg", ".jpeg", ".gif", ".pdf", ".svg", ".joblib", ".ico", ".webp"}
 TEXT_SUFFIXES = {".py", ".md", ".toml", ".txt", ".yml", ".yaml", ".json", ".cfg", ".ini", ".ipynb"}
 
+# This file holds the prohibited strings it searches for, so it is excluded
+# from its own scan.
+SCANNER_PATH = Path(__file__).resolve()
+
 FORBIDDEN_TRACKED = {".env", ".env.local", ".env.production", "secrets.toml"}
 REQUIRED_IGNORE = ["user_input_files/", ".env"]
 
@@ -122,6 +126,8 @@ def check_file_contents(files: list[str]) -> None:
     for name in files:
         path = REPO_ROOT / name
         if path.suffix.lower() in BINARY_SUFFIXES:
+            continue
+        if path.resolve() == SCANNER_PATH:
             continue
         if path.suffix.lower() not in TEXT_SUFFIXES and name != ".gitignore":
             continue
